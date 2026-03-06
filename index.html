@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Bet · Banker & Lawyer (101-150)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 20%, #2a3b44, #0f2629 90%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 8px;
+            margin: 0;
+            perspective: 1200px;
+        }
+
+        /* main 3D card – fits perfectly */
+        .threeD-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(225, 220, 195, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 60px 60px 50px 50px;
+            padding: 20px 18px 15px 18px;
+            box-shadow: 
+                0 30px 40px -15px #000000cc,
+                0 0 0 2px #b8aa7a,
+                inset 0 -8px 12px #8f7d5c,
+                inset 0 8px 12px #f2f0d2;
+            transform: rotateX(2deg) rotateY(-0.5deg) translateZ(8px);
+            border: 1px solid #dac292;
+            transition: transform 0.2s;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .threeD-card:hover {
+            transform: rotateX(1deg) rotateY(-0.2deg) translateZ(12px);
+        }
+
+        /* header */
+        .header-3d {
+            text-align: center;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 8px 6px #00000050);
+        }
+        .glow-title {
+            font-size: 2.3rem;
+            font-weight: 900;
+            background: linear-gradient(145deg, #2b4b4b, #5f6b5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 4px 4px 0 #b8a87c, 6px 6px 10px #00000070;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .glow-title span {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 6px #ecd67a);
+        }
+        .author-3d {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: #3d5e5e;
+            color: #f0ecd6;
+            display: inline-block;
+            padding: 5px 30px;
+            border-radius: 60px;
+            border: 3px solid #ccb277;
+            box-shadow: 0 10px 0 #24422c, 0 12px 18px black;
+            margin: 6px 0 4px;
+            transform: rotate(-0.5deg);
+        }
+        .fifty-3d {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: #52452b;
+            color: #ffefc0;
+            padding: 6px 28px;
+            border-radius: 60px;
+            border: 2px solid #c5a15b;
+            box-shadow: inset 0 -5px 0 #3f321d, 0 9px 0 #332b18;
+            display: inline-block;
+            transform: translateY(-3px);
+            margin-bottom: 5px;
+        }
+
+        /* progress row */
+        .progress-3d {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #7f8f8b80;
+            padding: 6px 14px 6px 18px;
+            border-radius: 50px;
+            border: 2px solid #af9b64;
+            box-shadow: inset 0 2px 8px #e8dbaa, 0 6px 0 #4f6050;
+            margin: 5px 0 12px;
+        }
+        .prog-track {
+            flex: 1;
+            height: 18px;
+            background: #2d3d3d;
+            border-radius: 30px;
+            border: 2px solid #9c8a52;
+            overflow: hidden;
+            box-shadow: inset 0 3px 6px #141f1f;
+        }
+        .prog-glow {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #edd48b, #d69d3a);
+            border-radius: 30px;
+            box-shadow: 0 0 18px #f8b551;
+            transition: width 0.3s;
+        }
+        .streak-3d {
+            background: #6f563a;
+            color: #ffeec9;
+            padding: 6px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border: 2px solid #e7b56c;
+            box-shadow: 0 6px 0 #4f3f26, inset 0 2px 10px #ffd994;
+            white-space: nowrap;
+        }
+
+        /* question panel */
+        .question-vault {
+            background: #ded9c0;
+            border-radius: 42px;
+            padding: 20px 18px;
+            border: 3px solid #9b8b5c;
+            box-shadow: inset 0 -8px 0 #837951, inset 0 8px 12px #ffffe0, 0 18px 20px -8px #000000b0;
+            margin-bottom: 8px;
+        }
+        .q-3d {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f3c3c;
+            line-height: 1.4;
+            padding-left: 14px;
+            border-left: 12px solid #b58f4f;
+            text-shadow: 1px 1px 0 #dbd6a4;
+            margin-bottom: 20px;
+        }
+
+        .options-3d {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .opt-3d {
+            background: #f5f2dd;
+            border: 3px solid #8f7b48;
+            border-radius: 50px;
+            padding: 13px 18px 13px 12px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f3f2f;
+            cursor: pointer;
+            box-shadow: 0 9px 0 #5f6b5a, 0 10px 18px #1a2f2f80;
+            transition: 0.08s linear;
+            transform: translateY(-2px);
+        }
+        .opt-3d:active {
+            transform: translateY(5px);
+            box-shadow: 0 4px 0 #5f6b5a, 0 10px 18px #1a2f2f80;
+        }
+        .opt-3d.disabled {
+            pointer-events: none;
+            filter: brightness(1.05);
+            opacity: 0.95;
+        }
+        .opt-3d.correct {
+            background: #bfddb0;
+            border-color: #3c854a;
+            box-shadow: 0 7px 0 #2a6b32, 0 10px 18px #1d5428;
+        }
+        .opt-3d.wrong {
+            background: #f3cfbe;
+            border-color: #b1583a;
+            box-shadow: 0 7px 0 #944b30, 0 10px 18px #692d1b;
+        }
+        .letter-3d {
+            background: #5f6f52;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fcf3cf;
+            border: 4px solid #eac382;
+            box-shadow: 0 4px 0 #3f4739;
+        }
+        .correct .letter-3d { background: #1f7845; border-color: #f7eca9; }
+        .wrong .letter-3d { background: #b6492e; border-color: #ffdbaa; }
+
+        .feedback-3d {
+            background: #c0bc9f;
+            border-radius: 60px;
+            padding: 10px 24px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 12px;
+            border: 2px solid #888259;
+            box-shadow: inset 0 2px 8px #fffbc2, 0 5px 0 #5e625b;
+            color: #1f3838;
+        }
+
+        /* bottom controls */
+        .bottom-controls {
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .nav-3d {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+        }
+        .nav-btn-3d {
+            flex: 1;
+            background: #ccbfa3;
+            border: 4px solid #857652;
+            border-radius: 60px;
+            padding: 14px 5px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #1d3f3f;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 9px 0 #61665c, 0 8px 14px #00000060;
+            transition: 0.06s;
+            transform: translateY(-3px);
+        }
+        .nav-btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #61665c, 0 8px 14px #00000060;
+        }
+        .nav-btn-3d:disabled {
+            opacity: 0.45;
+            transform: translateY(0);
+            box-shadow: 0 5px 0 #4f5453;
+            pointer-events: none;
+        }
+
+        /* horizontal scroller */
+        .chip-scroller {
+            background: #687a6d80;
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 12px 8px;
+            border: 3px solid #aa9457;
+            box-shadow: inset 0 2px 8px #f3efba, 0 10px 0 #495654;
+            margin: 5px 0 6px;
+        }
+        .scroll-label-3d {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #173232;
+            background: #cfc1a6;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            border: 2px solid #9e884b;
+            box-shadow: inset 0 2px 8px #fff7cf, 0 5px 0 #5f6b61;
+            transform: translateY(-3px);
+        }
+        .chip-horizontal {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 6px 3px 14px 3px;
+            scrollbar-width: thin;
+            scrollbar-color: #9b884b #dacaa4;
+            -webkit-overflow-scrolling: touch;
+        }
+        .chip-horizontal::-webkit-scrollbar {
+            height: 7px;
+        }
+        .chip-horizontal::-webkit-scrollbar-thumb {
+            background: #9b884b;
+            border-radius: 30px;
+        }
+        .num-chip-3d {
+            min-width: 54px;
+            height: 54px;
+            border-radius: 40px;
+            background: #e3dcb1;
+            border: 4px solid #877e43;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: #232b22;
+            box-shadow: 0 7px 0 #535f52, 0 6px 12px #00000070;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.05s;
+        }
+        .num-chip-3d:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #535f52, 0 6px 12px #00000070;
+        }
+        .num-chip-3d.current-chip {
+            background: #d8b567;
+            border-color: #6b592b;
+            color: white;
+            transform: scale(1.07);
+            box-shadow: 0 0 0 4px #f7da95, 0 7px 0 #5c512b;
+        }
+        .num-chip-3d.answered-chip {
+            background: #adcf9a;
+            border-color: #468049;
+        }
+
+        /* review and score */
+        .review-3d {
+            background: #c5bc9b;
+            border-radius: 40px;
+            padding: 12px 15px;
+            max-height: 85px;
+            overflow-y: auto;
+            border: 3px solid #96874d;
+            box-shadow: inset 0 0 12px #ffffdd;
+            font-size: 0.9rem;
+            margin: 8px 0 4px;
+        }
+        .score-3d {
+            background: #a59968;
+            border-radius: 60px;
+            padding: 10px 20px;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            border: 5px solid #ecd998;
+            box-shadow: 0 8px 0 #5f665b, inset 0 2px 16px #ffffcf;
+            margin: 8px 0 2px;
+        }
+        .restart-3d {
+            background: #5d6a60;
+            color: #fcf2bf;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border: 4px solid #caac64;
+            box-shadow: 0 12px 0 #3a494a, 0 8px 18px black;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.08s;
+            transform: translateY(-3px);
+            margin-top: 5px;
+        }
+        .restart-3d:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #3a494a, 0 8px 18px black;
+        }
+    </style>
+</head>
+<body>
+    <div class="threeD-card" id="quizCard">
+        <!-- header 3D -->
+        <div class="header-3d">
+            <div class="glow-title"><span>⚖️</span> THE BET <span>⚖️</span></div>
+            <div class="author-3d">Anton Chekhov</div>
+            <div class="fifty-3d">📜 FIFTY QUIZ (101-150) 📜</div>
+        </div>
+
+        <!-- progress + streak -->
+        <div class="progress-3d">
+            <div class="prog-track"><div class="prog-glow" id="progressFill"></div></div>
+            <div class="streak-3d" id="streakDisplay">🔥 0</div>
+        </div>
+
+        <!-- question vault -->
+        <div class="question-vault">
+            <div class="q-3d" id="questionText">Loading...</div>
+            <div class="options-3d" id="optionsContainer"></div>
+            <div class="feedback-3d" id="feedbackMsg">✨ choose an option</div>
+        </div>
+
+        <!-- BOTTOM CONTROLS: prev/next + number scroller -->
+        <div class="bottom-controls">
+            <div class="nav-3d">
+                <button class="nav-btn-3d" id="prevBtn" disabled>◀ PREV</button>
+                <button class="nav-btn-3d" id="nextBtn">NEXT ▶</button>
+            </div>
+
+            <!-- horizontal number scroller (with label) -->
+            <div class="chip-scroller">
+                <div class="scroll-label-3d">
+                    📌 আপনি যদি কুইজ খেলতে না চান তবে যে কোন নাম্বারের কোশ্চেন এখানে দেখতে পাবেন। দেখার জন্য নাম্বারে ক্লিক করতে হবে।
+                </div>
+                <div class="chip-horizontal" id="numberScroll"></div>
+            </div>
+        </div>
+
+        <!-- review & score -->
+        <div class="review-3d" id="reviewContainer" style="display: none;"></div>
+        <div class="score-3d" id="scoreDisplay" style="display: none;">🏆 <span id="scoreValue">0</span>/50</div>
+        <div class="restart-3d" id="restartBtn">⟲ RESTART</div>
+    </div>
+
+    <script>
+        (function() {
+            // Questions 101 to 150 – The Bet (Banker & Lawyer)
+            const questions = [
+                { q: "101. What did the banker imagine hearing from the freed man every day?", a: "\"I am indebted to you for the happiness of my life, let me help you!\"", b: "\"You are a fool for making that bet.\"", c: "\"Give me more money.\"", d: "\"I hate you.\"", correct: "A" },
+                { q: "102. What did the banker think was the one means of being saved from bankruptcy and disgrace?", a: "Earning more money", b: "Apologizing to the prisoner", c: "The death of that man (the prisoner)", d: "Running away", correct: "C" },
+                { q: "103. What time did it strike?", a: "Twelve o'clock", b: "One o'clock", c: "Three o'clock", d: "Five o'clock", correct: "C" },
+                { q: "104. What did the banker do after listening?", a: "He called for his servants", b: "He went back to sleep", c: "He took the key of the door, put on his overcoat, and went out", d: "He started to write a check", correct: "C" },
+                { q: "105. Where did he take the key from?", a: "From under his pillow", b: "From a fireproof safe", c: "From the table", d: "From the guard", correct: "B" },
+                { q: "106. How long had the door not been opened?", a: "Five years", b: "Ten years", c: "Fifteen years", d: "One year", correct: "C" },
+                { q: "107. What was the weather like in the garden?", a: "Warm and sunny", b: "Clear and cold", c: "Dark, cold, and rainy with a damp cutting wind", d: "Snowy and still", correct: "C" },
+                { q: "108. What was the wind doing to the trees?", a: "Making them bloom", b: "Giving them no rest", c: "Breaking their branches", d: "Rustling their dry leaves softly", correct: "B" },
+                { q: "109. Why did the banker call the watchman twice?", a: "To ask him the time", b: "To accompany him to the lodge", c: "There was no answer, and he was looking for him", d: "To send him on an errand", correct: "C" },
+                { q: "110. Where did the banker think the watchman was?", a: "At the gate", b: "Asleep somewhere in the kitchen or the greenhouse, seeking shelter", c: "Patrolling the garden", d: "Gone home", correct: "B" },
+                { q: "111. On whom did the banker think suspicion would first fall if he carried out his intention?", a: "Himself", b: "The prisoner's family", c: "The watchman", d: "His servants", correct: "C" },
+                { q: "112. How did the banker find his way into the entry of the lodge?", a: "By using a lantern", b: "He felt in the darkness for the steps and the door", c: "The watchman showed him", d: "The door was wide open", correct: "B" },
+                { q: "113. How did he proceed into the little passage?", a: "He ran", b: "He called out", c: "He groped his way and lighted a match", d: "He waited for his eyes to adjust", correct: "C" },
+                { q: "114. What did the match reveal in the entry/passage?", a: "The prisoner waiting for him", b: "A bedstead with no bedding and a dark cast-iron stove", c: "Piles of books", d: "A table with food", correct: "B" },
+                { q: "115. What was the condition of the seals on the door leading to the prisoner's room?", a: "They were broken", b: "They were intact", c: "They were new", d: "They were missing", correct: "B" },
+                { q: "116. How did the banker feel when the match went out?", a: "Calm and determined", b: "Happy", c: "Trembling with emotion", d: "Sleepy", correct: "C" },
+                { q: "117. How did the banker see into the prisoner's room?", a: "He opened the door", b: "He peeped through the little window", c: "He looked through a keyhole", d: "He called to the prisoner", correct: "B" },
+                { q: "118. What was burning in the prisoner's room?", a: "A bright lamp", b: "A fire in the fireplace", c: "A candle dimly", d: "Nothing", correct: "C" },
+                { q: "119. What was the prisoner doing?", a: "Lying on his bed", b: "Walking around the room", c: "Sitting at the table", d: "Reading by the window", correct: "C" },
+                { q: "120. What parts of the prisoner could be seen from the window?", a: "His face", b: "His back, the hair on his head, and his hands", c: "His whole body", d: "Only his shadow", correct: "B" },
+                { q: "121. Where were the open books?", a: "Only on the table", b: "Only on the chairs", c: "On the table, on the two easy-chairs, and on the carpet", d: "On the floor in a pile", correct: "C" },
+                { q: "122. How long did the prisoner not stir while the banker watched?", a: "One minute", b: "Five minutes", c: "Ten minutes", d: "An hour", correct: "B" },
+                { q: "123. What had fifteen years' imprisonment taught the prisoner?", a: "To sleep soundly", b: "To read quickly", c: "To sit still", d: "To hate the banker", correct: "C" },
+                { q: "124. What did the banker do to get the prisoner's attention?", a: "He called his name loudly", b: "He broke the door down", c: "He tapped at the window with his finger", d: "He threw a stone at the window", correct: "C" },
+                { q: "125. How did the prisoner respond to the tapping?", a: "He looked up", b: "He made no movement whatever", c: "He shouted", d: "He came to the window", correct: "B" },
+                { q: "126. What did the banker do after getting no response?", a: "He went home", b: "He broke the seals off the door and put the key in the keyhole", c: "He tapped again, harder", d: "He called the watchman", correct: "B" },
+                { q: "127. What sound did the rusty lock make?", a: "A clicking sound", b: "No sound at all", c: "A grating sound", d: "A popping sound", correct: "C" },
+                { q: "128. What did the banker expect to hear after entering?", a: "The prisoner crying", b: "Footsteps and a cry of astonishment", c: "Silence", d: "The piano playing", correct: "B" },
+                { q: "129. How long did he wait after unlocking the door before going in?", a: "A few seconds", b: "One minute", c: "Three minutes", d: "Ten minutes", correct: "C" },
+                { q: "130. What was the man at the table like?", a: "A healthy, strong man", b: "A man unlike ordinary people", c: "A young man", d: "A sleeping giant", correct: "B" },
+                { q: "131. How is the prisoner's appearance described?", a: "A skeleton with skin drawn tight over his bones", b: "A fat, well-fed man", c: "A normal, middle-aged man", d: "A muscular athlete", correct: "A" },
+                { q: "132. What kind of hair did the prisoner have?", a: "Short and grey", b: "Long curls like a woman's and a shaggy beard", c: "Bald", d: "Neatly cut hair and a trimmed beard", correct: "B" },
+                { q: "133. What was the colour and texture of his face?", a: "Rosy and healthy", b: "Pale white", c: "Yellow with an earthy tint", d: "Tanned", correct: "C" },
+                { q: "134. Describe his cheeks and back.", a: "Full cheeks and a broad back", b: "Hollow cheeks and a long, narrow back", c: "Red cheeks and a straight back", d: "Thin cheeks and a hunched back", correct: "B" },
+                { q: "135. How is the hand on which his head was propped described?", a: "Strong and muscular", b: "Thin and delicate, dreadful to look at", c: "Shaking and old", d: "Covered with hair", correct: "B" },
+                { q: "136. What was the colour of his hair?", a: "Completely black", b: "Streaked with silver", c: "Completely white", d: "Red", correct: "B" },
+                { q: "137. Seeing his emaciated, aged-looking face, how old would one believe he was?", a: "Only forty", b: "Younger than forty", c: "No one would have believed he was only forty", d: "Exactly his age", correct: "C" },
+                { q: "138. What was the prisoner doing at the table?", a: "Reading", b: "Writing", c: "Asleep", d: "Thinking", correct: "C" },
+                { q: "139. What lay on the table in front of his bowed head?", a: "A plate of food", b: "A book", c: "A sheet of paper with fine handwriting", d: "A candle", correct: "C" },
+                { q: "140. What did the banker think about doing to the prisoner?", a: "Waking him up gently", b: "Congratulating him", c: "Taking this half-dead man, throwing him on the bed, and stifling him with a pillow", d: "Giving him the money", correct: "C" },
+                { q: "141. What did the banker think even a conscientious expert would find if he committed the murder?", a: "A sign of a violent death", b: "No sign of a violent death", c: "That he was poisoned", d: "That he died of natural causes", correct: "B" },
+                { q: "142. What did the banker decide to do before acting on his thought?", a: "Pray", b: "Count the money", c: "First read what the prisoner had written", d: "Wake the prisoner", correct: "C" },
+                { q: "143. What did the prisoner say he regained tomorrow at twelve o'clock?", a: "His health", b: "His freedom and the right to associate with other men", c: "His wealth", d: "His youth", correct: "B" },
+                { q: "144. Before leaving the room, what did the prisoner think it necessary to do?", a: "Pack his books", b: "Eat a final meal", c: "Say a few words to the banker", d: "Destroy his writings", correct: "C" },
+                { q: "145. Before whom does the prisoner say he speaks with a clear conscience?", a: "The banker", b: "The watchman", c: "God, who beholds him", d: "The court", correct: "C" },
+                { q: "146. What does the prisoner say he despises?", a: "Only the banker", b: "Freedom and life and health, and all the good things of the world", c: "His time in prison", d: "The bet", correct: "B" },
+                { q: "147. For how long had the prisoner been intently studying earthly life?", a: "Five years", b: "Ten years", c: "Fifteen years", d: "His whole life", correct: "C" },
+                { q: "148. What is it true he has not seen?", a: "The sun", b: "The earth nor men", c: "His own hands", d: "Books", correct: "B" },
+                { q: "149. In what did the prisoner drink fragrant wine, sing songs, and hunt?", a: "His dreams", b: "The banker's garden", c: "Your (the banker's) books", d: "His imagination", correct: "C" },
+                { q: "150. Who visited him at night, created by the magic of poets and geniuses?", a: "Real women", b: "The banker's family", c: "Beauties as ethereal as clouds", d: "Angels", correct: "C" }
+            ];
+
+            let currentIdx = 0;
+            let userAnswers = new Array(50).fill(null);
+            let answerStatus = new Array(50).fill(false);
+            let streak = 0;
+
+            // DOM elements
+            const qText = document.getElementById('questionText');
+            const optsDiv = document.getElementById('optionsContainer');
+            const feedbackDiv = document.getElementById('feedbackMsg');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressFill = document.getElementById('progressFill');
+            const streakSpan = document.getElementById('streakDisplay');
+            const numberScroll = document.getElementById('numberScroll');
+            const reviewDiv = document.getElementById('reviewContainer');
+            const scoreDiv = document.getElementById('scoreDisplay');
+            const scoreSpan = document.getElementById('scoreValue');
+            const restartBtn = document.getElementById('restartBtn');
+
+            function computeScore() {
+                return userAnswers.reduce((acc, ans, idx) => acc + (ans && ans === questions[idx].correct ? 1 : 0), 0);
+            }
+            function answeredCount() { return answerStatus.filter(Boolean).length; }
+
+            function updateProgressAndStreak() {
+                progressFill.style.width = (answeredCount()/50)*100 + '%';
+                streakSpan.innerHTML = `🔥 ${streak}`;
+            }
+
+            function renderNumberScroll() {
+                let html = '';
+                for (let i=0; i<50; i++) {
+                    let cls = 'num-chip-3d';
+                    if (i === currentIdx) cls += ' current-chip';
+                    if (answerStatus[i]) cls += ' answered-chip';
+                    html += `<div class="${cls}" data-qidx="${i}">${i+101}</div>`;
+                }
+                numberScroll.innerHTML = html;
+                document.querySelectorAll('.num-chip-3d').forEach(ch => {
+                    ch.addEventListener('click', () => {
+                        let idx = ch.dataset.qidx;
+                        if (idx !== undefined) { currentIdx = parseInt(idx); renderQuestion(); renderNumberScroll(); }
+                    });
+                });
+            }
+
+            function renderQuestion() {
+                const q = questions[currentIdx];
+                qText.innerText = q.q;
+                const letters = ['A','B','C','D'];
+                const opts = [q.a, q.b, q.c, q.d];
+                let html = '';
+                for (let i=0; i<4; i++) {
+                    let extraClass = '';
+                    if (answerStatus[currentIdx]) {
+                        if (userAnswers[currentIdx] === letters[i]) extraClass = (letters[i] === q.correct) ? 'correct' : 'wrong';
+                        else if (letters[i] === q.correct) extraClass = 'correct';
+                    }
+                    const disabled = answerStatus[currentIdx] ? 'disabled' : '';
+                    html += `<div class="opt-3d ${extraClass} ${disabled}" data-opt="${letters[i]}">
+                        <span class="letter-3d">${letters[i]}</span>
+                        <span>${opts[i]}</span>
+                    </div>`;
+                }
+                optsDiv.innerHTML = html;
+                if (!answerStatus[currentIdx]) {
+                    document.querySelectorAll('.opt-3d').forEach(opt => {
+                        opt.addEventListener('click', e => {
+                            if (answerStatus[currentIdx]) return;
+                            const selected = opt.dataset.opt;
+                            userAnswers[currentIdx] = selected;
+                            answerStatus[currentIdx] = true;
+                            if (selected === q.correct) streak++; else streak = 0;
+                            updateProgressAndStreak();
+                            renderQuestion();
+                            renderNumberScroll();
+                            updateReviewAndScore();
+                        });
+                    });
+                }
+                feedbackDiv.innerText = answerStatus[currentIdx] 
+                    ? (userAnswers[currentIdx] === q.correct ? '✅ correct!' : `❌ correct: ${q.correct}`) 
+                    : '✨ pick one option';
+                prevBtn.disabled = (currentIdx === 0);
+                nextBtn.disabled = (currentIdx === 49);
+            }
+
+            function updateReviewAndScore() {
+                let s = computeScore();
+                scoreSpan.innerText = s;
+                if (answeredCount()>0) scoreDiv.style.display = 'block';
+                let wrongs = [];
+                for (let i=0; i<50; i++) if (answerStatus[i] && userAnswers[i] !== questions[i].correct) wrongs.push(i);
+                if (wrongs.length===0) reviewDiv.innerHTML = '<div>✨ perfect so far</div>';
+                else {
+                    let rev = '';
+                    wrongs.slice(0,4).forEach(w => rev += `<div>• Q${w+101} (correct: ${questions[w].correct})</div>`);
+                    if (wrongs.length>4) rev += `<div>... +${wrongs.length-4} more</div>`;
+                    reviewDiv.innerHTML = rev;
+                }
+                reviewDiv.style.display = 'block';
+            }
+
+            function goPrev() { if (currentIdx > 0) { currentIdx--; renderQuestion(); renderNumberScroll(); } }
+            function goNext() { if (currentIdx < 49) { currentIdx++; renderQuestion(); renderNumberScroll(); } }
+            prevBtn.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
+
+            function restart() {
+                currentIdx = 0; 
+                userAnswers.fill(null); 
+                answerStatus.fill(false); 
+                streak = 0;
+                updateProgressAndStreak(); 
+                renderQuestion(); 
+                renderNumberScroll(); 
+                reviewDiv.style.display = 'none'; 
+                scoreDiv.style.display = 'none';
+            }
+            restartBtn.addEventListener('click', restart);
+
+            // Initial render
+            renderNumberScroll();
+            renderQuestion();
+            updateProgressAndStreak();
+            reviewDiv.style.display = 'none';
+            scoreDiv.style.display = 'none';
+        })();
+    </script>
+</body>
+</html>
